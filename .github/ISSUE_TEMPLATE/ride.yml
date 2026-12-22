@@ -1,0 +1,22 @@
+name: 场景与乘坐体验
+description: 标记影片中的具体时刻，反馈取景、建筑、轨道或声音问题。
+body:
+  - type: input
+    id: moment
+    attributes:
+      label: 影片时间或分享链接
+      placeholder: "00:49 或 https://geezer565.github.io/forbidden-city-coaster/#t=49.45"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 在画面的什么地方看到了什么？
+      description: 可以附截图。若涉及建筑考据，请给出依据或标明推测。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 其他线索
+      description: 如果与播放有关，请注明设备、浏览器和复现步骤。
