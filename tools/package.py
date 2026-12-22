@@ -14,7 +14,10 @@ def check():
     assert len(data['marks']) == 39 and data['launch'] == 26
     assert abs(data['duration'] - 7660 / 30) < 0.0001
     assert len(list((web / 'panorama').glob('*.webp'))) == 36
-    for file in ['index.html', 'ride.css', 'assets/title.ttf', 'assets/MaShanZheng-OFL.txt',
+    for file in ['ride.html', 'live.css', 'scripts/engine.js', 'scripts/motion.js', 'scripts/live.js',
+                 'scripts/sound.js', 'scripts/shaders.js', 'world/sound.m4a', 'world/score.m4a',
+                 'world/track.js', 'world/materials.js', 'world/light.js', 'world/path.js',
+                 'world/palace.js', 'world/halls.js', 'world/gardens.js', 'index.html', 'ride.css', 'assets/title.ttf', 'assets/MaShanZheng-OFL.txt',
                  'assets/palace.jpg', 'scripts/ride.js', 'scripts/orbit.js', 'media/ride.mp4']:
         assert (web / file).stat().st_size > 0, file
     with (web / 'media/ride.mp4').open('rb') as stream:
@@ -31,22 +34,22 @@ def build(output):
             if not item.is_file() or item.is_symlink() or item.name.startswith('.'):
                 continue
             ext = item.suffix.lower()
-            if ext not in {'.mp4', '.jpg', '.webp', '.css', '.html', '.svg', '.js', '.ttf', '.txt'}:
+            if ext not in {'.m4a', '.mp4', '.jpg', '.webp', '.css', '.html', '.svg', '.js', '.ttf', '.txt'}:
                 continue
-            compression = ZIP_STORED if ext in {'.jpg', '.webp', '.mp4'} else ZIP_DEFLATED
+            compression = ZIP_STORED if ext in {'.jpg', '.webp', '.mp4', '.m4a'} else ZIP_DEFLATED
             bundle.write(item, item.relative_to(web).as_posix(), compression)
         bundle.write(root / 'LICENSE', 'LICENSE', ZIP_DEFLATED)
         bundle.writestr('SOURCES.md', (root / 'SOURCES.md').read_text('utf-8').replace(
             '(scenery/', '(https://github.com/Geezer565/forbidden-city-coaster/blob/main/scenery/'
         ).replace('(web/assets/', '(assets/'), ZIP_DEFLATED)
-        bundle.writestr('START.txt', '解压后用浏览器打开 index.html。保留 media、panorama、assets 和 scripts 的相对位置。\n'
-                         'Open index.html after extracting all files. Source and license information:\n'
+        bundle.writestr('START.txt', '全部解压后用新版浏览器打开 ride.html 实时试乘，打开 index.html 看影片或全景。保留所有子目录。\n'
+                         'Extract all files and open ride.html for the live 3D ride, or index.html for the film. Source and license information:\n'
                          'https://github.com/Geezer565/forbidden-city-coaster\n'
                          '© Geezer565 · GNU GPL v3.0 only (code), CC BY 4.0 (original creative work).\n'
                          'Map data © OpenStreetMap contributors · ODbL. See SOURCES.md for third-party credits.\n')
     with ZipFile(output) as bundle:
         assert bundle.testzip() is None
-        assert 'index.html' in bundle.namelist()
+        assert {'index.html', 'ride.html', 'world/sound.m4a', 'world/score.m4a'} <= set(bundle.namelist())
         print(len(bundle.namelist()), 'entries,', output.stat().st_size, 'bytes')
 
 
@@ -55,4 +58,3 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=root / 'build/forbidden-city-offline.zip')
     args = parser.parse_args()
     build(args.output)
-

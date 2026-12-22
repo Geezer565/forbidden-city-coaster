@@ -11,6 +11,10 @@
 | 标题字体 | [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 网页子集，© 2018 The Ma Shan Zheng Project Authors，[SIL OFL 1.1](web/assets/MaShanZheng-OFL.txt)。匾额包含字形几何，未随工程分发系统字体。 |
 | 管弦乐采样 | [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)，CC0。录音 Sam Gossner 与 Simon Dalzell，采样剪辑 Elan Hickler / Soundemote。 |
 
+## 实时试乘
+
+`web/world/` 中的宫城、路线、车厢和天空由本项目的 Blender 工程、轨道程序和上述素材生成。模型按距离简化，地图数据署名及第三方授权沿用上表。自动车速使用 V5 混音，手动调速使用同一作品的管弦乐分轨，风声与轮轨声由浏览器根据车速合成。
+
 ## 构图与建筑参考
 
 - 开场观察了[京报网刊载的中轴线航拍画面](https://news.bjd.com.cn/2025/07/27/11249229.shtml)和[北京日报的中轴线画面](https://peking.bjd.com.cn/content/s6775e6c7e4b000299bae342e.html)。景山亭顶形式参考[北京日报《景山五峰耸佛亭》](https://xinwen.bjd.com.cn/content/s695503c7d5de6b42d6bae96b.html)。

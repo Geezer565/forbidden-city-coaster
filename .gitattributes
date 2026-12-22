@@ -4,3 +4,5 @@
 *.webp binary
 *.ttf binary
 *.gz binary
+web/world/*.js binary
+*.m4a binary
