@@ -45,7 +45,7 @@
     home.inert = hud.inert = true;
     panel.hidden = false;
     pointer = null;
-    $('resume').textContent = !home.hidden ? '返回首页' : run ? '继续试乘' : '回到车上';
+    $('resume').textContent = !home.hidden ? '返回首页' : run ? '继续观看' : '回到影片';
     show(i);
     $('resume').focus({preventScroll: true});
   }
@@ -89,4 +89,3 @@
     if (e.code === 'ArrowRight') show(index + 1);
   });
 })();
-

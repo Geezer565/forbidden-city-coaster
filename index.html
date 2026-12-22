@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071516">
-  <meta name="description" content="前排第一人称穿越故宫六殿，沿 5.41 公里虚拟轨道俯瞰紫禁城。可从全线图跳至任意章节，进入六殿自由环看。">
+  <meta name="description" content="前排第一人称穿越故宫六殿，沿 5.41 公里虚拟轨道俯瞰紫禁城。在三维地图里自由转头、设定时速，也可观看完整影片。">
   <title>御轨飞行 · 紫禁城</title>
   <link rel="icon" href="assets/gate.svg" type="image/svg+xml">
   <link rel="stylesheet" href="ride.css">
@@ -29,22 +29,22 @@
         <a class="source" href="https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/forbidden-city.blend" aria-label="下载 Blender 工程" title="下载 Blender 工程">
           <i data-icon="download"></i>Blender
         </a>
-        <button class="glass" id="explore">360° 环看</button>
-        <button class="glass" id="homeMap"><i data-icon="map"></i>全线图</button>
+        <button class="glass" id="explore">定点环看</button>
+        <button class="glass" id="homeMap"><i data-icon="map"></i>影片地图</button>
       </nav>
     </header>
     <section id="intro">
       <div class="tag"><b></b>北京故宫　·　飞越紫禁城</div>
       <h1>御轨飞行</h1>
-      <p>从空中俯瞰宫城，坐上前排穿行六殿。</p>
+      <p>坐上前排，自由转头，穿行故宫六殿。</p>
       <div class="facts">
         <span>5.41 <small>公里</small></span>
-        <span>4′15″ <small>全程</small></span>
+        <span>4′15″ <small>影片</small></span>
         <span>360° <small>翻滚 × 2</small></span>
       </div>
       <div class="act">
-        <button class="mainbtn" id="ride"><i data-icon="play"></i>开始试乘</button>
-        <button id="board">直接上车　↗</button>
+        <a class="mainbtn" id="liveRide" href="ride.html"><i data-icon="play"></i>实时试乘</a>
+        <button id="ride">观看影片　↗</button>
       </div>
     </section>
     <section id="shortcuts" aria-label="精选片段">
@@ -57,7 +57,7 @@
       <div id="links"></div>
     </section>
     <footer>
-      <span>虚拟创意路线　·　移动鼠标或轻点画面显示控制栏</span>
+      <span>虚拟创意路线　·　实时试乘支持自由环顾与手动调速</span>
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">地图 © OpenStreetMap contributors　·　ODbL</a>
     </footer>
   </div>
@@ -80,7 +80,7 @@
           <div class="divide"></div><span>轨面高度 <b id="height">0</b> m</span>
         </div>
         <div class="spacer"></div>
-        <button id="map"><i data-icon="map"></i>全线图</button>
+        <button id="map"><i data-icon="map"></i>影片地图</button>
       </div>
       <input id="seek" type="range" min="0" step=".05" value="0" aria-label="行程">
       <div class="row">
@@ -106,7 +106,7 @@
     <div id="viewer"><div id="cube"></div></div>
     <div class="orbitTop">
       <div><small>殿内环看　/　360°</small><h2 id="roomName"></h2></div>
-      <button id="resume" class="glass">返回试乘</button>
+      <button id="resume" class="glass">返回影片</button>
     </div>
     <div class="orbitBar">
       <p id="curator"></p>
@@ -124,7 +124,7 @@
   </section>
   <div id="missing" hidden>
     <strong>暂时无法播放</strong>
-    <p>可以选择已下载的完整影片，继续试乘。</p>
+    <p>可以选择已下载的完整影片，继续观看。</p>
     <button id="local" class="glass">选择 MP4</button>
     <a id="download" class="glass">下载影片</a>
     <input id="file" type="file" accept="video/mp4" hidden>

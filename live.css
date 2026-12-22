@@ -1,0 +1,85 @@
+@font-face{font-family:brush;src:url('assets/title.ttf');font-display:swap}
+:root{color-scheme:dark;--gold:#ffda95;--cream:#fffaed;--edge:clamp(16px,3.2vw,60px);--song:STZhongsong,'Songti SC','Noto Serif CJK SC',serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:#0c1718;color:var(--cream);font:15px 'Microsoft YaHei','PingFang SC',sans-serif;user-select:none;overflow:hidden;margin:0;font-variant-numeric:tabular-nums}
+canvas,main,#loading{position:fixed;inset:0;width:100%;height:100%;display:block}
+canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+main{pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 6px #111c}
+button,a,input{pointer-events:auto;cursor:pointer;color:inherit;font:inherit;text-decoration:none;border:none;background:transparent;padding:0}
+button,a,i,.row,header,.dial{display:flex;align-items:center}
+button,a{gap:8px;justify-content:center;min-height:42px;transition:color .15s,background .15s}
+button:hover,a:hover,#value{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header,footer{padding-inline:max(env(safe-area-inset-left),var(--edge)) max(env(safe-area-inset-right),var(--edge));transition:opacity .3s}
+header{padding-top:max(22px,env(safe-area-inset-top));background:linear-gradient(#081211c9,transparent);padding-bottom:66px}
+#home,.actions,#panel,dialog{border:1px solid #f8e9c038;background:#091817ce;backdrop-filter:blur(13px);border-radius:8px}
+#home,.actions button,#close{width:44px;height:44px}
+.place{margin-left:20px;display:grid;gap:3px}
+#status{font-size:11px;color:var(--gold);letter-spacing:.19em}
+#location{font:24px var(--song);letter-spacing:.15em}
+.actions{margin-left:auto}
+footer{position:relative;padding-block:68px max(env(safe-area-inset-bottom),22px);background:linear-gradient(transparent,#0510119c 40%,#051111ed)}
+.readout{position:relative;justify-content:space-between;align-items:baseline;letter-spacing:.05em;font:14px Arial,sans-serif}
+.dial{align-items:baseline;gap:8px}
+#speed{font:italic 42px Georgia,serif;line-height:1}
+#distance{font-size:19px;color:var(--gold)}
+#hint{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;letter-spacing:.14em;font:14px var(--song);padding:7px 15px;border-radius:18px;background:#06191abe}
+.rail{position:relative;margin:4px 0 11px;display:flex;align-items:center}
+#ticks{position:absolute;left:6px;right:6px;top:calc(50% - 4px)}
+#ticks i{width:2px;height:8px;background:#fff9dc91;position:absolute}
+input[type=range]{margin:0;width:100%;height:24px;appearance:none;position:relative;background:linear-gradient(to right,var(--gold) var(--percent,0%),#fff6d95c var(--percent,0%)) center / 100% 3px no-repeat;touch-action:none}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--gold);border-radius:50%;border:2px solid #fff5dc;box-shadow:0 1px 4px #1119}
+input::-moz-range-thumb{width:12px;height:12px;background:var(--gold);border-radius:50%}
+.tools{gap:clamp(22px,2.8vw,48px)}
+.tools button{letter-spacing:.06em}
+.tools i{color:var(--gold)}
+#drive{background:#b03c26;border:1px solid #f5bd7d9c;border-radius:6px;min-width:121px;min-height:46px;letter-spacing:.16em;font:18px var(--song)}
+#drive:hover{background:#ca4e37}#drive i{color:inherit}
+.spacer{flex:1}
+#panel{pointer-events:auto;position:absolute;right:var(--edge);bottom:calc(100% - 32px);padding:21px 22px;width:min(335px,100vw - 32px);background:#071815ef;box-shadow:0 12px 60px #030b0b55}
+#panel button{font-size:14px;border-radius:5px;border:1px solid #fff3de3b;min-height:35px;padding:0 8px}
+#panel [aria-pressed=true],#adjust[aria-expanded=true]{color:var(--gold);border-color:#ecbe7999}
+#panel strong{font:21px var(--song);letter-spacing:.1em}
+.manual{margin:21px 0 6px}.presets{justify-content:space-between;margin-top:8px}
+dialog{color:inherit;width:min(725px,94vw);max-height:93dvh;padding:22px 30px 16px;background:#081b1bed}
+dialog::backdrop{background:#0008}
+h2{margin:0;font:26px var(--song);letter-spacing:.12em}
+dialog p{margin:0 0 18px;color:#e1d7c5;font-size:13px}
+#board{display:flex;gap:4%;height:min(58dvh,470px)}
+#plan{width:58%;cursor:crosshair;touch-action:none}
+#stations{flex:1;overflow:auto;scrollbar-width:thin}
+#stations button{width:100%;justify-content:space-between;border-bottom:1px solid #fff2ce1f;padding:0 8px}
+#stations small{color:#f6d79ba6}
+#stations .active{color:var(--gold);background:#fff2cf11}
+dialog a{font-size:11px;color:#fffaedab;justify-content:flex-start}
+#loading{background:linear-gradient(#0715159e,#061616eb),url('assets/palace.jpg') center/cover;display:grid;justify-items:center;align-content:center;gap:15px;text-align:center;padding:20px}
+h1{font:clamp(48px,6vw,82px) brush,var(--song);margin:0 0 14px;letter-spacing:.12em;text-indent:.12em}
+#line{width:min(65vw,340px);height:2px;background:#ffffff3b}
+#fill{height:100%;width:2%;background:var(--gold);transition:width .3s}
+#label{font-size:14px;color:var(--gold);letter-spacing:.08em}
+#loading a{font-size:13px}
+#retry{border:1px solid #fff6dc79;padding:0 20px;border-radius:4px}
+main.idle header,main.idle footer{opacity:0}
+main.idle *{pointer-events:none}
+@media(max-width:670px){
+  .tools{gap:15px;font-size:13px}
+  .tools button{gap:4px;letter-spacing:0}
+  .tools svg{width:17px}
+  #drive{min-width:82px;min-height:41px;font-size:16px}
+  .place{margin-left:12px}#location{font-size:19px}
+  .actions button,#home{width:38px;height:40px;min-height:40px}
+  #hint{bottom:55px;font-size:13px}
+  #speed{font-size:34px}
+  dialog{padding:14px}
+  #board{display:grid;grid-template-rows:36dvh 24dvh;gap:10px;height:auto}
+  #plan{width:100%;height:100%}
+}
+@media(max-width:385px){.tools{gap:10px}.tools button:not(#drive) i{display:none}}
+@media(max-height:530px){
+  header{padding-block:10px 36px}footer{padding-block:30px 7px}
+  #speed{font-size:28px}.rail{margin:0}#drive{min-height:36px}
+  #panel{bottom:55px;padding:12px 16px}.manual{margin-top:10px}
+  #board{display:flex;height:48dvh}#plan{width:51%}
+  dialog{padding:8px 22px}dialog p{margin:0 0 4px}
+}

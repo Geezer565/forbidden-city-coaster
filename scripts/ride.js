@@ -74,8 +74,8 @@ function choose(index) {
     const el = document.createElement('button');
     el.className = 'chapter';
     el.style.backgroundImage = 'linear-gradient(0deg,#030c10ec,transparent 82%),url("assets/' + pic + '.jpg")';
-    el.innerHTML = '<b>' + title + '</b><small>' + stamp(ts) + '</small>';
-    el.onclick = () => go(ts);
+    el.innerHTML = '<b>' + title + '</b><small>试乘 ↗</small>';
+    el.onclick = () => { location.href = 'ride.html#t=' + (pic === 'throne' ? 49.45 : ts); };
     $('links').append(el);
   }
 }
@@ -194,7 +194,7 @@ clip.addEventListener('play', tick);
 
 $('skip').onclick = () => go(R.skip, !clip.paused);
 $('ride').onclick = () => go(0);
-$('board').onclick = () => go(R.skip);
+
 $('pause').onclick = () => { if (clip.paused) play(); else clip.pause(); wake(); };
 $('continue').onclick = () => play();
 $('back').onclick = () => {
@@ -311,5 +311,3 @@ document.addEventListener('keydown', e => {
 draw(0);
 controls();
 followTime();
-
-

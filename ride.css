@@ -72,7 +72,7 @@ h1 { font-size: clamp(70px, min(9.1vw, 15vh), 166px); letter-spacing: .035em; ma
   border-radius: 4px; padding: 16px 36px; box-shadow: 0 8px 26px #3105033b;
 }
 .mainbtn:hover { background: #c1462e; color: white; transform: translateY(-2px); }
-#board { letter-spacing: 2px; font-family: var(--song); min-height: 42px; }
+#ride { letter-spacing: 2px; font-family: var(--song); min-height: 42px; }
 .cap { gap: 22px; font-size: 15px; }
 .cap button { letter-spacing: .15em; color: #e4daca; padding-bottom: 5px; border-bottom: 2px solid transparent; }
 .cap button[aria-pressed=true] { color: var(--gold); border-color: #de9c4d; }
@@ -229,7 +229,7 @@ aside { background: #010b0bbe; display: grid; place-items: center; backdrop-filt
     position: absolute; content: ""; inset: -5vh calc(-1 * var(--edge)); z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 78% 49% at 38% 50%,#031713a8 22%,transparent);
   }
-  #board { font-weight: bold; text-shadow: 0 1px 6px #000; }
+  #ride { font-weight: bold; text-shadow: 0 1px 6px #000; }
   .cap { gap: 12px; font-size: 13px; text-shadow: 0 1px 4px #000; }
   #film { font-size: 12px; letter-spacing: 0; }
   .mainbtn { font-size: 17px; padding: 14px 23px; }
@@ -300,4 +300,3 @@ aside { background: #010b0bbe; display: grid; place-items: center; backdrop-filt
 @media (prefers-reduced-motion: reduce) {
   *, *::before { transition: none !important; }
 }
-
