@@ -49,7 +49,7 @@ header, footer, .title, .orbitTop { justify-content: space-between; }
   background:
     linear-gradient(90deg, #041413f7, #071a1bcc 21%, #07191950 51%, transparent 74%),
     linear-gradient(0deg, #051211, #061412a6 19%, transparent 47%, #0c191707 77%, #0313138e),
-    url("assets/palace.jpg") center center / cover;
+    url("assets/palace.jpg?v=111") center center / cover;
 }
 #home header { white-space: nowrap; }
 .brand { gap: 13px; color: var(--gold); font: 23px var(--song); letter-spacing: 5px; }

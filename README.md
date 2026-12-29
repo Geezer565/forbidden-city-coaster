@@ -10,7 +10,7 @@
 <a href="modeling/README.md">修改轨道和运镜</a>
 </p>
 
-[![从景山俯瞰紫禁城，画面取自本项目三维模型](web/assets/palace.jpg)](https://geezer565.github.io/forbidden-city-coaster/)
+[![从北侧俯瞰紫禁城，画面取自光影版影片](web/assets/palace.jpg)](https://geezer565.github.io/forbidden-city-coaster/)
 
 坐在前排穿过午门，向右看太和殿的金柱和宝座。冲到西侧最高处，回头就能看到刚穿过的宫殿。车沿 **5.41 公里** 的轨道行驶，随时可以转头、抬头、俯视或暂停。
 
@@ -29,15 +29,15 @@
 
 ## 影片与定点环看
 
-从[首页](https://geezer565.github.io/forbidden-city-coaster/)点「观看影片」可播放 4 分 15 秒的 V5 剪辑，含航拍片头、39 个章节和原配乐。影片有独立的[时间点链接](https://geezer565.github.io/forbidden-city-coaster/#t=49.45)。点「定点环看」可在六座宫殿分别浏览静态全景。
+从[首页](https://geezer565.github.io/forbidden-city-coaster/)点「观看光影版」可播放 4 分 15 秒的新版影片。新片为木、石、灰泥和金属分别设置了材质，重新渲染了护城河倒影、角楼、琉璃瓦与殿内金饰，保留 39 个章节和原配乐。实时试乘和 Blender 场景沿用原版，画面有差别。影片有独立的[时间点链接](https://geezer565.github.io/forbidden-city-coaster/#t=49.45)。点「定点环看」可在六座宫殿分别浏览静态全景。
 
 ## 下载
 
 | 文件 | 大小 | 用法 |
 | --- | ---: | --- |
 | [可编辑 Blender 场景](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/forbidden-city.blend) | 631.8 MB | 使用 Blender 5.3.1 打开。含宫城、城外景物、车体、灯光和 7,660 帧动画，贴图已打包。 |
-| [完整影片 1080p](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/ride-1080p.mp4) | 996.3 MB | 30 fps，立体声，39 个章节，可单独播放。 |
-| [离线试乘 ZIP](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/forbidden-city-offline.zip) | 137.6 MB | 解压后打开 `ride.html` 实时试乘，或从 `index.html` 进入影片与全景。 |
+| [完整影片 1080p](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/ride-1080p.mp4) | 970.1 MB | 30 fps，立体声，39 个章节，可单独播放。 |
+| [离线试乘 ZIP](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/forbidden-city-offline.zip) | 137.1 MB | 解压后打开 `ride.html` 实时试乘，或从 `index.html` 进入影片与全景。 |
 
 [SHA-256 校验值](https://github.com/Geezer565/forbidden-city-coaster/releases/latest/download/SHA256SUMS.txt)　·　[所有版本](https://github.com/Geezer565/forbidden-city-coaster/releases)
 

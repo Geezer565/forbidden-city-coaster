@@ -11,6 +11,12 @@
 | 标题字体 | [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng) 网页子集，© 2018 The Ma Shan Zheng Project Authors，[SIL OFL 1.1](web/assets/MaShanZheng-OFL.txt)。匾额包含字形几何，未随工程分发系统字体。 |
 | 管弦乐采样 | [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE)，CC0。录音 Sam Gossner 与 Simon Dalzell，采样剪辑 Elan Hickler / Soundemote。 |
 
+## 光影版影片
+
+v1.1.1 的影片用程序生成建筑、角楼、车体、树木和水面。室内使用原工程的宝座、屏风、龙柱与珐琅陈设几何，保留既有运镜、题字、管弦乐与拟音。影片和首页封面与可编辑 Blender 文件、实时试乘、六殿静态全景的画面有区别。
+
+另用 Poly Haven 的 [Rough Wood](https://polyhaven.com/a/rough_wood)、[Rough Plaster 03](https://polyhaven.com/a/rough_plaster_03)、[Metal Plate](https://polyhaven.com/a/metal_plate)、[Concrete Floor 02](https://polyhaven.com/a/concrete_floor_02) 和 [Clay Plaster](https://polyhaven.com/a/clay_plaster)，按 [CC0](https://polyhaven.com/license) 使用。
+
 ## 实时试乘
 
 `web/world/` 中的宫城、路线、车厢和天空由本项目的 Blender 工程、轨道程序和上述素材生成。模型按距离简化，地图数据署名及第三方授权沿用上表。自动车速使用 V5 混音，手动调速使用同一作品的管弦乐分轨，风声与轮轨声由浏览器根据车速合成。
